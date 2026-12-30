@@ -1,0 +1,385 @@
+@import url('https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600&family=Montserrat:wght@300;400;500&display=swap');
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+[hidden] {
+    display: none !important;
+}
+
+body {
+    min-height: 100vh;
+    background:
+        radial-gradient(ellipse at 50% 35%, #192b49 0%, #0b1428 45%, #050914 100%);
+    color: #fff5e9;
+    font-family: 'Montserrat', sans-serif;
+    overflow-x: hidden;
+}
+
+#experiencia {
+    position: relative;
+    min-height: 100vh;
+    padding: 45px 20px 25px;
+    text-align: center;
+    overflow: hidden;
+}
+
+
+.estrellas-fondo {
+    position: fixed;
+    inset: 0;
+    pointer-events: none;
+    z-index: 0;
+}
+
+.estrella-fondo {
+    position: absolute;
+    width: 2px;
+    height: 2px;
+    border-radius: 50%;
+    background: #fff;
+    opacity: 0.65;
+    animation: parpadeo 3s infinite alternate;
+}
+
+@keyframes parpadeo {
+    from {
+        opacity: 0.2;
+        transform: scale(0.7);
+    }
+
+    to {
+        opacity: 1;
+        transform: scale(1.3);
+    }
+}
+
+
+.encabezado,
+#etapa-navidad,
+#etapa-febrero,
+#etapa-final,
+footer {
+    position: relative;
+    z-index: 1;
+}
+
+.pequeno-texto {
+    color: #d9b77b;
+    font-size: 10px;
+    letter-spacing: 4px;
+    margin-bottom: 13px;
+}
+
+h1,
+h2 {
+    font-family: 'Cormorant Garamond', serif;
+    font-weight: 500;
+}
+
+h1 {
+    font-size: clamp(36px, 7vw, 55px);
+    color: #f9e8ce;
+}
+
+h2 {
+    margin-top: 35px;
+    font-size: clamp(25px, 5vw, 35px);
+    color: #f5d9b1;
+}
+
+.subtitulo,
+.descripcion {
+    color: #c0c5d3;
+    font-size: 12px;
+    font-weight: 300;
+    margin-top: 12px;
+    letter-spacing: 1px;
+}
+
+
+.arbol-contenedor {
+    position: relative;
+    width: 300px;
+    height: 330px;
+    margin: 30px auto 0;
+}
+
+.estrella {
+    position: absolute;
+    top: -4px;
+    left: 50%;
+    transform: translateX(-50%);
+    color: #ffe5a0;
+    font-size: 42px;
+    z-index: 5;
+    text-shadow:
+        0 0 10px #ffe5a0,
+        0 0 25px #ffcc67,
+        0 0 45px #e8a83d;
+    animation: estrella-brilla 2s infinite alternate;
+}
+
+@keyframes estrella-brilla {
+    from {
+        filter: brightness(0.8);
+        transform: translateX(-50%) scale(0.95);
+    }
+
+    to {
+        filter: brightness(1.4);
+        transform: translateX(-50%) scale(1.08);
+    }
+}
+
+.arbol {
+    position: absolute;
+    width: 280px;
+    height: 275px;
+    left: 10px;
+    top: 40px;
+}
+
+.rama {
+    position: absolute;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 0;
+    height: 0;
+    border-left: solid transparent;
+    border-right: solid transparent;
+    filter: drop-shadow(0 8px 5px rgba(0, 0, 0, 0.2));
+}
+
+.rama-1 {
+    top: 0;
+    border-left-width: 38px;
+    border-right-width: 38px;
+    border-bottom: 85px solid #34745a;
+}
+
+.rama-2 {
+    top: 48px;
+    border-left-width: 72px;
+    border-right-width: 72px;
+    border-bottom: 105px solid #28664e;
+}
+
+.rama-3 {
+    top: 100px;
+    border-left-width: 105px;
+    border-right-width: 105px;
+    border-bottom: 110px solid #205440;
+}
+
+.rama-4 {
+    top: 155px;
+    border-left-width: 135px;
+    border-right-width: 135px;
+    border-bottom: 115px solid #194634;
+}
+
+
+.luces {
+    position: absolute;
+    inset: 0;
+    z-index: 3;
+}
+
+.luz {
+    position: absolute;
+    width: 9px;
+    height: 9px;
+    border-radius: 50%;
+    background: #ffe9a6;
+    box-shadow:
+        0 0 7px 3px rgba(255, 220, 130, 0.8),
+        0 0 15px 5px rgba(255, 195, 90, 0.35);
+    transition: opacity 1s ease, background 1s ease, box-shadow 1s ease;
+}
+
+.luz.apagada {
+    opacity: 0.12;
+    background: #59635d;
+    box-shadow: none;
+}
+
+
+.tronco {
+    position: absolute;
+    width: 38px;
+    height: 55px;
+    left: 50%;
+    bottom: 0;
+    transform: translateX(-50%);
+    background: linear-gradient(90deg, #513020, #805036, #513020);
+    border-radius: 3px;
+}
+
+
+.regalos {
+    position: relative;
+    z-index: 2;
+    display: flex;
+    justify-content: center;
+    align-items: end;
+    flex-wrap: wrap;
+    gap: 7px;
+    max-width: 430px;
+    margin: 8px auto 0;
+    padding: 0 8px;
+}
+
+.regalo {
+    position: relative;
+    width: 31px;
+    height: 25px;
+    border-radius: 2px;
+    background: #a94d63;
+    opacity: 0.2;
+    transform: translateY(8px) scale(0.85);
+    transition: opacity 0.8s ease, transform 0.8s ease;
+}
+
+.regalo::before {
+    content: "";
+    position: absolute;
+    width: 6px;
+    height: 100%;
+    left: 50%;
+    transform: translateX(-50%);
+    background: #f4d18a;
+}
+
+.regalo::after {
+    content: "";
+    position: absolute;
+    width: 14px;
+    height: 7px;
+    border: 2px solid #f4d18a;
+    border-radius: 50%;
+    top: -7px;
+    left: 50%;
+    transform: translateX(-50%);
+}
+
+.regalo.visible {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+    box-shadow: 0 0 12px rgba(255, 208, 139, 0.2);
+}
+
+.regalo:nth-child(3n) {
+    background: #315d69;
+}
+
+.regalo:nth-child(4n) {
+    background: #a57b3c;
+}
+
+
+.contador-contenedor {
+    margin: 35px auto 20px;
+}
+
+.contador-titulo {
+    color: #d8c6aa;
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 21px;
+    margin-bottom: 17px;
+}
+
+.contador {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: clamp(7px, 2vw, 18px);
+}
+
+.unidad {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    width: clamp(58px, 15vw, 82px);
+    height: 75px;
+    background: rgba(255, 255, 255, 0.045);
+    border: 1px solid rgba(228, 197, 151, 0.25);
+    border-radius: 8px;
+    backdrop-filter: blur(5px);
+}
+
+.unidad span {
+    color: #f6dfb9;
+    font-family: 'Cormorant Garamond', serif;
+    font-size: clamp(25px, 6vw, 35px);
+}
+
+.unidad small {
+    color: #b7b6c0;
+    font-size: 8px;
+    letter-spacing: 1px;
+    margin-top: 3px;
+}
+
+.separador {
+    color: #d9b77b;
+    font-size: 22px;
+}
+
+
+#etapa-febrero {
+    animation: aparecer 2s ease both;
+}
+
+.regalos-febrero {
+    margin-top: 35px;
+    max-width: 500px;
+}
+
+#etapa-final {
+    padding: 80px 15px;
+    animation: aparecer 2s ease both;
+}
+
+@keyframes aparecer {
+    from {
+        opacity: 0;
+        transform: translateY(15px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+
+footer {
+    margin-top: 55px;
+    color: #8f96a8;
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 16px;
+}
+
+
+@media (max-width: 400px) {
+    #experiencia {
+        padding-left: 10px;
+        padding-right: 10px;
+    }
+
+    .arbol-contenedor {
+        transform: scale(0.9);
+        transform-origin: top center;
+        margin-bottom: -25px;
+    }
+
+    .regalo {
+        width: 27px;
+        height: 22px;
+    }
+}
